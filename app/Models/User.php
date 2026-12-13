@@ -15,6 +15,7 @@ use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -64,5 +65,9 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function city(): BelongsTo
 {
     return $this->belongsTo(City::class);
+}
+public function listings(): HasMany
+{
+    return $this->hasMany(Listing::class);
 }
 }
